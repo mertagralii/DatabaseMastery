@@ -1,0 +1,20 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+# IDE / OS
+.idea/
+*.DotSettings.user
+.DS_Store
+
+# Unused Silva-Admin template sources (only dist/ is served)
+/DatabaseMastery.TransportMongoDb/wwwroot/Silva-Admin/src/
+/DatabaseMastery.TransportMongoDb/wwwroot/Silva-Admin/package.json
+/DatabaseMastery.TransportMongoDb/wwwroot/Silva-Admin/package-lock.json
+/DatabaseMastery.TransportMongoDb/wwwroot/Silva-Admin/yarn.lock
+/DatabaseMastery.TransportMongoDb/wwwroot/Silva-Admin/gulpfile.js
+/DatabaseMastery.TransportMongoDb/wwwroot/Silva-Admin/README.md
+
+# Unused template demo script containing a Mapbox token
+/DatabaseMastery.TransportMongoDb/wwwroot/templates/assets/js/vendors/leaflet.js

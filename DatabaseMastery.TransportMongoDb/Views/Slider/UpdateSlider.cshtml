@@ -1,0 +1,103 @@
+@model GetSliderIdDto
+@{
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+
+            <div class="card-header">
+                <h5 class="card-title mb-0">Slider Güncelle</h5>
+            </div>
+
+            <div class="card-body">
+                <form asp-controller="Slider" asp-action="UpdateSlider" method="post">
+                    <input type="hidden" asp-for="SliderId">
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label asp-for="Title" class="form-label">Başlık</label>
+                                <input asp-for="Title" type="text" class="form-control" placeholder="Slider başlığını giriniz">
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label asp-for="SubTitle" class="form-label">Alt Başlık</label>
+                                <input asp-for="SubTitle" type="text" class="form-control" placeholder="Slider alt başlığını giriniz">
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label asp-for="ImageUrl" class="form-label">Görsel URL</label>
+                                <input asp-for="ImageUrl" type="text" class="form-control" placeholder="https://...">
+                                <small class="form-text text-muted">Slider'da gösterilecek görselin bağlantısını giriniz.</small>
+                            </div>
+
+                            <div id="sliderImagePreviewWrapper" class="mb-3 d-none">
+                                <label class="form-label">Görsel Önizleme</label>
+                                <div>
+                                    <img id="sliderImagePreview" src="" alt="Slider görsel önizleme" class="img-fluid rounded border">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label asp-for="Description" class="form-label">Açıklama</label>
+                                <textarea asp-for="Description" class="form-control" rows="5" placeholder="Slider açıklamasını giriniz"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="submit" class="btn btn-success">Güncelle</button>
+                        <a asp-controller="Slider" asp-action="SliderList" class="btn btn-light">Vazgeç</a>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var input = document.getElementById("ImageUrl");
+        var wrapper = document.getElementById("sliderImagePreviewWrapper");
+        var preview = document.getElementById("sliderImagePreview");
+
+        function isAbsoluteUrl(value) {
+            try {
+                var parsed = new URL(value);
+                return parsed.protocol === "http:" || parsed.protocol === "https:";
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function updatePreview() {
+            var url = input.value.trim();
+            if (isAbsoluteUrl(url)) {
+                preview.src = url;
+            } else {
+                preview.removeAttribute("src");
+                wrapper.classList.add("d-none");
+            }
+        }
+
+        preview.addEventListener("load", function () {
+            wrapper.classList.remove("d-none");
+        });
+
+        preview.addEventListener("error", function () {
+            wrapper.classList.add("d-none");
+        });
+
+        input.addEventListener("input", updatePreview);
+        updatePreview();
+    })();
+</script>
