@@ -1,0 +1,104 @@
+@model CreateOfferDto
+@{
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+
+            <div class="card-header">
+                <h5 class="card-title mb-0">Yeni Teklif Ekle</h5>
+            </div>
+
+            <div class="card-body">
+                <form asp-controller="Offer" asp-action="CreateOffer" method="post">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label asp-for="Title" class="form-label">Başlık</label>
+                                <input asp-for="Title" type="text" class="form-control" placeholder="Teklif başlığını giriniz">
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label class="form-label d-block">Durum</label>
+                                <div class="form-check form-switch mt-2">
+                                    <input asp-for="IsStatus" class="form-check-input" type="checkbox" role="switch">
+                                    <label asp-for="IsStatus" class="form-check-label">Aktif</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label asp-for="ImageUrl" class="form-label">Görsel URL</label>
+                                <input asp-for="ImageUrl" type="text" class="form-control" placeholder="https://...">
+                                <small class="form-text text-muted">Teklifte gösterilecek görselin bağlantısını giriniz.</small>
+                            </div>
+
+                            <div id="offerImagePreviewWrapper" class="mb-3 d-none">
+                                <label class="form-label">Görsel Önizleme</label>
+                                <div>
+                                    <img id="offerImagePreview" src="" alt="Teklif görsel önizleme" class="img-fluid rounded border">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label asp-for="Description" class="form-label">Açıklama</label>
+                                <textarea asp-for="Description" class="form-control" rows="5" placeholder="Teklif açıklamasını giriniz"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="submit" class="btn btn-primary">Kaydet</button>
+                        <a asp-controller="Offer" asp-action="OfferList" class="btn btn-light">Vazgeç</a>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var input = document.getElementById("ImageUrl");
+        var wrapper = document.getElementById("offerImagePreviewWrapper");
+        var preview = document.getElementById("offerImagePreview");
+
+        function isAbsoluteUrl(value) {
+            try {
+                var parsed = new URL(value);
+                return parsed.protocol === "http:" || parsed.protocol === "https:";
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function updatePreview() {
+            var url = input.value.trim();
+            if (isAbsoluteUrl(url)) {
+                preview.src = url;
+            } else {
+                preview.removeAttribute("src");
+                wrapper.classList.add("d-none");
+            }
+        }
+
+        preview.addEventListener("load", function () {
+            wrapper.classList.remove("d-none");
+        });
+
+        preview.addEventListener("error", function () {
+            wrapper.classList.add("d-none");
+        });
+
+        input.addEventListener("input", updatePreview);
+        updatePreview();
+    })();
+</script>
