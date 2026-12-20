@@ -1,0 +1,119 @@
+@model CreateAboutDto
+@{
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+
+            <div class="card-header">
+                <h5 class="card-title mb-0">Yeni Hakkımızda Kaydı Ekle</h5>
+            </div>
+
+            <div class="card-body">
+                <form asp-controller="About" asp-action="CreateAbout" method="post">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label asp-for="Title" class="form-label">Başlık</label>
+                                <input asp-for="Title" type="text" class="form-control" placeholder="Ana başlığı giriniz">
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label asp-for="SubTitle" class="form-label">Alt Başlık</label>
+                                <input asp-for="SubTitle" type="text" class="form-control" placeholder="Alt başlığı giriniz">
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label asp-for="ImageUrl" class="form-label">Görsel URL</label>
+                                <input asp-for="ImageUrl" type="text" class="form-control" placeholder="https://...">
+                                <small class="form-text text-muted">Bölümde gösterilecek görselin bağlantısını giriniz.</small>
+                            </div>
+
+                            <div id="imagePreviewWrapper" class="mb-3 d-none">
+                                <label class="form-label">Önizleme</label>
+                                <div>
+                                    <img id="imagePreview" src="" alt="Görsel önizleme" class="img-fluid rounded border" style="max-height: 240px;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label asp-for="Description" class="form-label">Açıklama</label>
+                                <textarea asp-for="Description" class="form-control" rows="5" placeholder="Açıklamayı giriniz"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label asp-for="FeaturesText" class="form-label">Maddeler</label>
+                                <textarea asp-for="FeaturesText" class="form-control" rows="6" placeholder="Her satıra bir madde yazınız."></textarea>
+                                <small class="form-text text-muted">Her satıra bir madde yazınız.</small>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label class="form-label d-block">Durum</label>
+                                <div class="form-check form-switch mt-2">
+                                    <input asp-for="IsStatus" class="form-check-input" type="checkbox" role="switch">
+                                    <label asp-for="IsStatus" class="form-check-label">Aktif</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="submit" class="btn btn-primary">Kaydet</button>
+                        <a asp-controller="About" asp-action="AboutList" class="btn btn-light">Vazgeç</a>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var input = document.getElementById("ImageUrl");
+        var wrapper = document.getElementById("imagePreviewWrapper");
+        var preview = document.getElementById("imagePreview");
+
+        function isAbsoluteUrl(value) {
+            try {
+                var parsed = new URL(value);
+                return parsed.protocol === "http:" || parsed.protocol === "https:";
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function updatePreview() {
+            var url = input.value.trim();
+            if (isAbsoluteUrl(url)) {
+                preview.src = url;
+            } else {
+                preview.removeAttribute("src");
+                wrapper.classList.add("d-none");
+            }
+        }
+
+        preview.addEventListener("load", function () {
+            wrapper.classList.remove("d-none");
+        });
+
+        preview.addEventListener("error", function () {
+            wrapper.classList.add("d-none");
+        });
+
+        input.addEventListener("input", updatePreview);
+        updatePreview();
+    })();
+</script>

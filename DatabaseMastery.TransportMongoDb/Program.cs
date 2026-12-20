@@ -2,6 +2,11 @@ using System.Reflection;
 using DatabaseMastery.TransportMongoDb.Services.SliderServices;
 using DatabaseMastery.TransportMongoDb.Services.BrandServices;
 using DatabaseMastery.TransportMongoDb.Services.OfferService;
+using DatabaseMastery.TransportMongoDb.Services.AboutServices;
+using DatabaseMastery.TransportMongoDb.Services.GetInTouchServices;
+using DatabaseMastery.TransportMongoDb.Services.HowItWorksStepServices;
+using DatabaseMastery.TransportMongoDb.Services.TestimonialServices;
+using DatabaseMastery.TransportMongoDb.Services.ProjectServices;
 using DatabaseMastery.TransportMongoDb.Settings;
 using Microsoft.Extensions.Options;
 
@@ -10,6 +15,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddScoped<ISliderService, SliderService>();
 builder.Services.AddScoped<IBrandService, BrandService>();
 builder.Services.AddScoped<IOfferService, OfferService>();
+builder.Services.AddScoped<IAboutService, AboutService>();
+builder.Services.AddScoped<IGetInTouchService, GetInTouchService>();
+builder.Services.AddScoped<IHowItWorksStepService, HowItWorksStepService>();
+builder.Services.AddScoped<ITestimonialService, TestimonialService>();
+builder.Services.AddScoped<IProjectService, ProjectService>();
 builder.Services.AddAutoMapper(Assembly.GetEntryAssembly());
 builder.Services.Configure<DatabaseSettings>(builder.Configuration.GetSection("DatabaseSettingsKey"));
 builder.Services.AddScoped<IDatabaseSettings>(sp =>

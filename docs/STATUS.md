@@ -12,10 +12,20 @@
   - CreateOffer ve UpdateOffer: başlık, durum switch'i, görsel URL ve önizleme, açıklama
   - Sidebar'a Offer Listesi bağlantısı
   - Backend düzeltmeleri: `OfferCollectionName` kullanımı, Offer mapping'leri
+  - Ana sayfa teklif bölümü veritabanına bağlandı ve Türkçeleştirildi
+
+- TransportMongoDb: Ana sayfa bölümleri ve admin ekranları (her biri için entity, DTO, servis, controller, liste/ekleme/güncelleme sayfaları, sidebar bağlantısı)
+  - Hakkımızda (`About`): başlık, alt başlık, görsel, açıklama, satır satır maddeler; ana sayfada ilk kayıt gösterilir
+  - İletişime Geçin (`GetInTouch`): başlık, açıklama, iki özellik; ana sayfada ilk kayıt gösterilir
+  - Nasıl Çalışır (`HowItWorksStep`): adımlar sıra numarasına göre listelenir
+  - Müşteri Yorumları (`Testimonial`): ad soyad, şirket, fotoğraf, yorum, 1-5 puan (yıldız)
+  - Yaptıklarımız (`Project`): başlık, görsel, açıklama
+  - Bölüm başlıkları ve sabit metinler Türkçeleştirildi
+  - Şablondaki örnek içerik Türkçeye çevrilip bu 5 bölümün koleksiyonlarına eklendi (tek seferlik mongosh script'iyle)
 
 ## Kalan
-- Marka ve teklif ekranlarının mobil görünüm kontrolü
+- Admin ekranlarının mobil görünüm kontrolü
 - Ekleme, güncelleme ve silme akışlarının gerçek veriyle elle denenmesi
 
 ## Sırada
-- Markaların ana sayfada gösterilmesi
+- Ana sayfadaki "Teklif Alın" ve "Bize Ulaşın" butonlarının şablondaki olmayan sayfalar yerine doğru yerlere bağlanması

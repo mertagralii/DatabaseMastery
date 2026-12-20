@@ -9,4 +9,9 @@ public class DatabaseSettings : IDatabaseSettings
     public string BrandCollectionName { get; set; }
     
     public string OfferCollectionName { get; set; }
+    public string AboutCollectionName { get; set; }
+    public string GetInTouchCollectionName { get; set; }
+    public string HowItWorksStepCollectionName { get; set; }
+    public string TestimonialCollectionName { get; set; }
+    public string ProjectCollectionName { get; set; }
 }
