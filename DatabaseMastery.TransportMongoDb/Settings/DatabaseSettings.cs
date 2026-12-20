@@ -14,4 +14,5 @@ public class DatabaseSettings : IDatabaseSettings
     public string HowItWorksStepCollectionName { get; set; }
     public string TestimonialCollectionName { get; set; }
     public string ProjectCollectionName { get; set; }
+    public string QuestionCollectionName { get; set; }
 }

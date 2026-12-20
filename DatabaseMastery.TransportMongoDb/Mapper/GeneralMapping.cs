@@ -5,6 +5,7 @@ using DatabaseMastery.TransportMongoDb.Dtos.GetInTouchDtos;
 using DatabaseMastery.TransportMongoDb.Dtos.HowItWorksStepDtos;
 using DatabaseMastery.TransportMongoDb.Dtos.OfferDtos;
 using DatabaseMastery.TransportMongoDb.Dtos.ProjectDtos;
+using DatabaseMastery.TransportMongoDb.Dtos.QuestionDtos;
 using DatabaseMastery.TransportMongoDb.Dtos.SliderDtos;
 using DatabaseMastery.TransportMongoDb.Dtos.TestimonialDtos;
 using DatabaseMastery.TransportMongoDb.Entities;
@@ -54,6 +55,11 @@ public class GeneralMapping : Profile
         CreateMap<Project, CreateProjectDto>().ReverseMap();
         CreateMap<Project, UpdateProjectDto>().ReverseMap();
         CreateMap<Project, GetProjectByIdDto>().ReverseMap();
+        
+        CreateMap<Question, ResultQuestionDto>().ReverseMap();
+        CreateMap<Question, CreateQuestionDto>().ReverseMap();
+        CreateMap<Question, UpdateQuestionDto>().ReverseMap();
+        CreateMap<Question, GetQuestionByIdDto>().ReverseMap();
         
     }
     

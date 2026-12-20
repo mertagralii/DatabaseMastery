@@ -22,6 +22,10 @@
   - Yaptıklarımız (`Project`): başlık, görsel, açıklama
   - Bölüm başlıkları ve sabit metinler Türkçeleştirildi
   - Şablondaki örnek içerik Türkçeye çevrilip bu 5 bölümün koleksiyonlarına eklendi (tek seferlik mongosh script'iyle)
+- TransportMongoDb: Sıkça Sorulan Sorular (`Question`)
+  - Soru, cevap, sıra ve durum alanları; admin liste/ekleme/güncelleme sayfaları ve sidebar bağlantısı
+  - Ana sayfada sorular sıra numarasına göre açılır kapanır liste olarak gösterilir, ilki açık gelir
+  - Şablondaki 5 soru Türkçeye çevrilip veritabanına eklendi
 
 ## Kalan
 - Admin ekranlarının mobil görünüm kontrolü
