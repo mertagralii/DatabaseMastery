@@ -1,0 +1,99 @@
+@model GetBrandByIdDto
+@{
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+
+            <div class="card-header">
+                <h5 class="card-title mb-0">Marka Güncelle</h5>
+            </div>
+
+            <div class="card-body">
+                <form asp-controller="Brand" asp-action="UpdateBrand" method="post">
+                    <input type="hidden" asp-for="BrandId">
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label asp-for="BrandName" class="form-label">Marka Adı</label>
+                                <input asp-for="BrandName" type="text" class="form-control" placeholder="Marka adını giriniz">
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label class="form-label d-block">Durum</label>
+                                <div class="form-check form-switch mt-2">
+                                    <input asp-for="IsStatus" class="form-check-input" type="checkbox" role="switch">
+                                    <label asp-for="IsStatus" class="form-check-label">Aktif</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label asp-for="ImageUrl" class="form-label">Logo URL</label>
+                                <input asp-for="ImageUrl" type="text" class="form-control" placeholder="https://...">
+                                <small class="form-text text-muted">Markanın logosunun bağlantısını giriniz.</small>
+                            </div>
+
+                            <div id="brandImagePreviewWrapper" class="mb-3 d-none">
+                                <label class="form-label">Logo Önizleme</label>
+                                <div>
+                                    <img id="brandImagePreview" src="" alt="Marka logo önizleme" class="img-fluid rounded border p-2" style="max-height: 120px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="submit" class="btn btn-success">Güncelle</button>
+                        <a asp-controller="Brand" asp-action="BrandList" class="btn btn-light">Vazgeç</a>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var input = document.getElementById("ImageUrl");
+        var wrapper = document.getElementById("brandImagePreviewWrapper");
+        var preview = document.getElementById("brandImagePreview");
+
+        function isAbsoluteUrl(value) {
+            try {
+                var parsed = new URL(value);
+                return parsed.protocol === "http:" || parsed.protocol === "https:";
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function updatePreview() {
+            var url = input.value.trim();
+            if (isAbsoluteUrl(url)) {
+                preview.src = url;
+            } else {
+                preview.removeAttribute("src");
+                wrapper.classList.add("d-none");
+            }
+        }
+
+        preview.addEventListener("load", function () {
+            wrapper.classList.remove("d-none");
+        });
+
+        preview.addEventListener("error", function () {
+            wrapper.classList.add("d-none");
+        });
+
+        input.addEventListener("input", updatePreview);
+        updatePreview();
+    })();
+</script>
