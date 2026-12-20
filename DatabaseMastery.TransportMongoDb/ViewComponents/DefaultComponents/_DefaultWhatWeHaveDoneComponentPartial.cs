@@ -1,12 +1,20 @@
+using DatabaseMastery.TransportMongoDb.Services.ProjectServices;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DatabaseMastery.TransportMongoDb.ViewComponents.DefaultComponents;
 
 public class _DefaultWhatWeHaveDoneComponentPartial : ViewComponent
 {
-    public IViewComponentResult Invoke()
+    private readonly IProjectService _projectService;
+
+    public _DefaultWhatWeHaveDoneComponentPartial(IProjectService projectService)
     {
-        return View();
+        _projectService = projectService;
     }
-    
+
+    public async Task<IViewComponentResult> InvokeAsync()
+    {
+        var values = await _projectService.GetAllProjectAsync();
+        return View(values);
+    }
 }

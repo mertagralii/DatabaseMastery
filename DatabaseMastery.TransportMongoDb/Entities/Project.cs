@@ -1,0 +1,15 @@
+using MongoDB.Bson;
+using MongoDB.Bson.Serialization.Attributes;
+
+namespace DatabaseMastery.TransportMongoDb.Entities;
+
+public class Project
+{
+    [BsonId]
+    [BsonRepresentation(BsonType.ObjectId)]
+    public string ProjectId { get; set; }
+    public string Title { get; set; }
+    public bool IsStatus { get; set; }
+    public string ImageUrl { get; set; }
+    public string Description { get; set; }
+}

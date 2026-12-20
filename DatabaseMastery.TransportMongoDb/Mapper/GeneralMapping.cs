@@ -1,4 +1,5 @@
 using AutoMapper;
+using DatabaseMastery.TransportMongoDb.Dtos.ProjectDtos;
 using DatabaseMastery.TransportMongoDb.Dtos.TestimonialDtos;
 using DatabaseMastery.TransportMongoDb.Dtos.HowItWorksStepDtos;
 using DatabaseMastery.TransportMongoDb.Dtos.GetInTouchDtos;
@@ -51,6 +52,11 @@ public class GeneralMapping : Profile
         CreateMap<Testimonial, CreateTestimonialDto>().ReverseMap();
         CreateMap<Testimonial, UpdateTestimonialDto>().ReverseMap();
         CreateMap<Testimonial, GetTestimonialByIdDto>().ReverseMap();
+
+        CreateMap<Project, ResultProjectDto>().ReverseMap();
+        CreateMap<Project, CreateProjectDto>().ReverseMap();
+        CreateMap<Project, UpdateProjectDto>().ReverseMap();
+        CreateMap<Project, GetProjectByIdDto>().ReverseMap();
 
     }
 

@@ -11,4 +11,5 @@ public interface IDatabaseSettings
     public string GetInTouchCollectionName { get; set; }
     public string HowItWorksStepCollectionName { get; set; }
     public string TestimonialCollectionName { get; set; }
+    public string ProjectCollectionName { get; set; }
 }
