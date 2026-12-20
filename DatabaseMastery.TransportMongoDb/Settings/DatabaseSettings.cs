@@ -7,4 +7,6 @@ public class DatabaseSettings : IDatabaseSettings
     public string SliderCollectionName { get; set; }
     
     public string BrandCollectionName { get; set; }
+    
+    public string OfferCollectionName { get; set; }
 }
