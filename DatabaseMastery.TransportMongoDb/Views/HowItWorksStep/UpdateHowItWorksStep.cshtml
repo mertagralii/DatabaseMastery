@@ -1,0 +1,113 @@
+@model GetHowItWorksStepByIdDto
+@{
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+
+            <div class="card-header">
+                <h5 class="card-title mb-0">Adım Güncelle</h5>
+            </div>
+
+            <div class="card-body">
+                <form asp-controller="HowItWorksStep" asp-action="UpdateHowItWorksStep" method="post">
+                    <input type="hidden" asp-for="HowItWorksStepId">
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label asp-for="Title" class="form-label">Başlık</label>
+                                <input asp-for="Title" type="text" class="form-control" placeholder="Adım başlığını giriniz">
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label asp-for="OrderNumber" class="form-label">Sıra</label>
+                                <input asp-for="OrderNumber" type="number" min="1" max="99" class="form-control" placeholder="Adımın sırasını giriniz">
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label asp-for="IconUrl" class="form-label">İkon URL</label>
+                                <input asp-for="IconUrl" type="text" class="form-control" placeholder="https://...">
+                                <small class="form-text text-muted">Adımda gösterilecek ikonun bağlantısını giriniz.</small>
+                            </div>
+
+                            <div id="imagePreviewWrapper" class="mb-3 d-none">
+                                <label class="form-label">Önizleme</label>
+                                <div>
+                                    <img id="imagePreview" src="" alt="Görsel önizleme" class="img-fluid rounded border" style="max-height: 240px;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label asp-for="Description" class="form-label">Açıklama</label>
+                                <textarea asp-for="Description" class="form-control" rows="5" placeholder="Adım açıklamasını giriniz"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label class="form-label d-block">Durum</label>
+                                <div class="form-check form-switch mt-2">
+                                    <input asp-for="IsStatus" class="form-check-input" type="checkbox" role="switch">
+                                    <label asp-for="IsStatus" class="form-check-label">Aktif</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="submit" class="btn btn-success">Güncelle</button>
+                        <a asp-controller="HowItWorksStep" asp-action="HowItWorksStepList" class="btn btn-light">Vazgeç</a>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var input = document.getElementById("IconUrl");
+        var wrapper = document.getElementById("imagePreviewWrapper");
+        var preview = document.getElementById("imagePreview");
+
+        function isAbsoluteUrl(value) {
+            try {
+                var parsed = new URL(value);
+                return parsed.protocol === "http:" || parsed.protocol === "https:";
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function updatePreview() {
+            var url = input.value.trim();
+            if (isAbsoluteUrl(url)) {
+                preview.src = url;
+            } else {
+                preview.removeAttribute("src");
+                wrapper.classList.add("d-none");
+            }
+        }
+
+        preview.addEventListener("load", function () {
+            wrapper.classList.remove("d-none");
+        });
+
+        preview.addEventListener("error", function () {
+            wrapper.classList.add("d-none");
+        });
+
+        input.addEventListener("input", updatePreview);
+        updatePreview();
+    })();
+</script>

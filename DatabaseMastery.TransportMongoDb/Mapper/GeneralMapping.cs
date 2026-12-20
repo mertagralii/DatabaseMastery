@@ -1,4 +1,5 @@
 using AutoMapper;
+using DatabaseMastery.TransportMongoDb.Dtos.HowItWorksStepDtos;
 using DatabaseMastery.TransportMongoDb.Dtos.GetInTouchDtos;
 using DatabaseMastery.TransportMongoDb.Dtos.AboutDtos;
 using DatabaseMastery.TransportMongoDb.Dtos.BrandDtos;
@@ -39,6 +40,11 @@ public class GeneralMapping : Profile
         CreateMap<GetInTouch, CreateGetInTouchDto>().ReverseMap();
         CreateMap<GetInTouch, UpdateGetInTouchDto>().ReverseMap();
         CreateMap<GetInTouch, GetGetInTouchByIdDto>().ReverseMap();
+
+        CreateMap<HowItWorksStep, ResultHowItWorksStepDto>().ReverseMap();
+        CreateMap<HowItWorksStep, CreateHowItWorksStepDto>().ReverseMap();
+        CreateMap<HowItWorksStep, UpdateHowItWorksStepDto>().ReverseMap();
+        CreateMap<HowItWorksStep, GetHowItWorksStepByIdDto>().ReverseMap();
 
     }
 
