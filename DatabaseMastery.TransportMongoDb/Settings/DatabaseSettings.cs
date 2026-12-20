@@ -10,4 +10,5 @@ public class DatabaseSettings : IDatabaseSettings
     
     public string OfferCollectionName { get; set; }
     public string AboutCollectionName { get; set; }
+    public string GetInTouchCollectionName { get; set; }
 }

@@ -1,4 +1,5 @@
 using AutoMapper;
+using DatabaseMastery.TransportMongoDb.Dtos.GetInTouchDtos;
 using DatabaseMastery.TransportMongoDb.Dtos.AboutDtos;
 using DatabaseMastery.TransportMongoDb.Dtos.BrandDtos;
 using DatabaseMastery.TransportMongoDb.Dtos.OfferDtos;
@@ -33,6 +34,11 @@ public class GeneralMapping : Profile
             .ForMember(dest => dest.Features, opt => opt.MapFrom((src, dest) => SplitLines(src.FeaturesText)));
         CreateMap<About, GetAboutByIdDto>()
             .ForMember(dest => dest.FeaturesText, opt => opt.MapFrom((src, dest) => string.Join("\n", src.Features ?? new List<string>())));
+
+        CreateMap<GetInTouch, ResultGetInTouchDto>().ReverseMap();
+        CreateMap<GetInTouch, CreateGetInTouchDto>().ReverseMap();
+        CreateMap<GetInTouch, UpdateGetInTouchDto>().ReverseMap();
+        CreateMap<GetInTouch, GetGetInTouchByIdDto>().ReverseMap();
 
     }
 
