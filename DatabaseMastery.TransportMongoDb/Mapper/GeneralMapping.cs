@@ -1,4 +1,5 @@
 using AutoMapper;
+using DatabaseMastery.TransportMongoDb.Dtos.AboutDtos;
 using DatabaseMastery.TransportMongoDb.Dtos.BrandDtos;
 using DatabaseMastery.TransportMongoDb.Dtos.OfferDtos;
 using DatabaseMastery.TransportMongoDb.Dtos.SliderDtos;
@@ -24,7 +25,24 @@ public class GeneralMapping : Profile
         CreateMap<Offer, CreateOfferDto>().ReverseMap();
         CreateMap<Offer, UpdateOfferDto>().ReverseMap();
         CreateMap<Offer, GetOfferByIdDto>().ReverseMap();
-        
+
+        CreateMap<About, ResultAboutDto>().ReverseMap();
+        CreateMap<CreateAboutDto, About>()
+            .ForMember(dest => dest.Features, opt => opt.MapFrom((src, dest) => SplitLines(src.FeaturesText)));
+        CreateMap<UpdateAboutDto, About>()
+            .ForMember(dest => dest.Features, opt => opt.MapFrom((src, dest) => SplitLines(src.FeaturesText)));
+        CreateMap<About, GetAboutByIdDto>()
+            .ForMember(dest => dest.FeaturesText, opt => opt.MapFrom((src, dest) => string.Join("\n", src.Features ?? new List<string>())));
+
     }
-    
+
+    private static List<string> SplitLines(string text)
+    {
+        return (text ?? string.Empty)
+            .Split('\n')
+            .Select(line => line.Trim())
+            .Where(line => line.Length > 0)
+            .ToList();
+    }
+
 }
