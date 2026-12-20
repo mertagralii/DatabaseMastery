@@ -28,19 +28,34 @@ public class AboutService : IAboutService
     public async Task CreateAboutAsync(CreateAboutDto createAboutDto)
     {
         var value = _mapper.Map<About>(createAboutDto);
+        value.Features = (createAboutDto.FeaturesText ?? string.Empty)
+            .Split('\n')
+            .Select(line => line.Trim())
+            .Where(line => line.Length > 0)
+            .ToList();
         await _aboutCollection.InsertOneAsync(value);
     }
 
     public async Task UpdateAboutAsync(UpdateAboutDto updateAboutDto)
     {
         var value = _mapper.Map<About>(updateAboutDto);
+        value.Features = (updateAboutDto.FeaturesText ?? string.Empty)
+            .Split('\n')
+            .Select(line => line.Trim())
+            .Where(line => line.Length > 0)
+            .ToList();
         await _aboutCollection.FindOneAndReplaceAsync(x => x.AboutId == updateAboutDto.AboutId, value);
     }
 
     public async Task<GetAboutByIdDto> GetAboutByIdAsync(string id)
     {
         var result = await _aboutCollection.Find(x => x.AboutId == id).FirstOrDefaultAsync();
-        return _mapper.Map<GetAboutByIdDto>(result);
+        var value = _mapper.Map<GetAboutByIdDto>(result);
+        if (value != null)
+        {
+            value.FeaturesText = string.Join("\n", result.Features ?? new List<string>());
+        }
+        return value;
     }
 
     public async Task DeleteAboutAsync(string id)
