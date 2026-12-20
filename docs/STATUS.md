@@ -21,11 +21,11 @@
   - Müşteri Yorumları (`Testimonial`): ad soyad, şirket, fotoğraf, yorum, 1-5 puan (yıldız)
   - Yaptıklarımız (`Project`): başlık, görsel, açıklama
   - Bölüm başlıkları ve sabit metinler Türkçeleştirildi
+  - Şablondaki örnek içerik Türkçeye çevrilip bu 5 bölümün koleksiyonlarına eklendi (tek seferlik mongosh script'iyle)
 
 ## Kalan
 - Admin ekranlarının mobil görünüm kontrolü
 - Ekleme, güncelleme ve silme akışlarının gerçek veriyle elle denenmesi
-- Ana sayfa bölümlerinin gerçek veriyle görsel kontrolü
 
 ## Sırada
 - Ana sayfadaki "Teklif Alın" ve "Bize Ulaşın" butonlarının şablondaki olmayan sayfalar yerine doğru yerlere bağlanması
